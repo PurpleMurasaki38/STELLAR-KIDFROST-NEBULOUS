@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b18">
+<title>STELLAR Kid!Frost! NEBULOUS — O Chamado dos Esquecidos</title>
+<style>
+:root{
+ --bg:#080a16;--panel:#11162a;--panel2:#171e36;--ink:#edf1ff;--muted:#aab4d1;
+ --line:rgba(180,195,255,.17);--violet:#a78bfa;--cyan:#75d9ff;--gold:#f3d58a;
+ --red:#ff718d;--green:#8de5c0;--shadow:0 18px 55px rgba(0,0,0,.38);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 15% 0%,#22234c 0,transparent 35%),radial-gradient(ellipse at 90% 15%,#172b46 0,transparent 30%),var(--bg);color:var(--ink);font:16px/1.72 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--cyan)}
+button,input{font:inherit}
+button{cursor:pointer}
+#progress{position:fixed;z-index:20;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--violet),var(--cyan),var(--gold))}
+.topbar{position:sticky;top:0;z-index:15;backdrop-filter:blur(18px);background:rgba(7,9,20,.86);border-bottom:1px solid var(--line)}
+.topinner{max-width:1200px;margin:auto;padding:10px 20px;display:flex;gap:14px;align-items:center;justify-content:space-between}
+.brand{font-weight:900;letter-spacing:.13em;color:var(--gold);font-size:.78rem}
+.nav{display:flex;gap:7px;flex-wrap:wrap}
+.nav a,.nav button{font-size:.78rem;text-decoration:none;color:var(--muted);padding:7px 10px;border:1px solid transparent;border-radius:999px;background:transparent}
+.nav a:hover,.nav button:hover{color:var(--ink);border-color:var(--line);background:rgba(255,255,255,.05)}
+.hero{min-height:82vh;display:grid;place-items:center;text-align:center;padding:90px 22px 70px;position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid rgba(167,139,250,.2);border-radius:50%;width:60vw;height:60vw;max-width:760px;max-height:760px;pointer-events:none}
+.hero:after{width:78vw;height:78vw;max-width:980px;max-height:980px;border-color:rgba(117,217,255,.1)}
+.hero-content{position:relative;z-index:1;max-width:950px}
+.eyebrow{color:var(--cyan);font-size:.76rem;font-weight:800;letter-spacing:.28em;text-transform:uppercase}
+h1{font-size:clamp(2.5rem,7vw,6rem);line-height:.98;margin:18px 0;color:#fff;letter-spacing:-.055em;text-shadow:0 0 35px rgba(167,139,250,.35)}
+h1 span{display:block;color:var(--gold);font-size:.48em;letter-spacing:.08em;margin-top:18px}
+.subtitle{max-width:720px;margin:22px auto;color:#c4cce4;font-size:1.08rem}
+.hero-mark{margin:34px auto 0;width:100px;height:100px;border:1px solid rgba(243,213,138,.5);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:2rem;box-shadow:0 0 55px rgba(167,139,250,.18),inset 0 0 30px rgba(117,217,255,.08)}
+.pills{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:24px}
+.pill{border:1px solid var(--line);background:rgba(255,255,255,.045);border-radius:999px;padding:6px 12px;font-size:.75rem;color:var(--muted)}
+main{max-width:1100px;margin:auto;padding:0 20px 100px}
+section{scroll-margin-top:90px;margin:65px 0}
+.section-kicker{font-size:.72rem;letter-spacing:.23em;text-transform:uppercase;color:var(--cyan);font-weight:800}
+h2{font-size:clamp(1.8rem,4vw,3rem);line-height:1.1;margin:8px 0 18px;letter-spacing:-.035em}
+h3{font-size:1.35rem;line-height:1.25;margin:8px 0}
+h4{font-size:1rem;margin:0 0 7px;color:var(--gold);letter-spacing:.03em}
+p{margin:10px 0}
+.lead{font-size:1.12rem;color:#d5dcf2;max-width:850px}
+.panel{background:linear-gradient(145deg,rgba(23,30,54,.94),rgba(13,17,34,.94));border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.member{border:1px solid var(--line);background:rgba(255,255,255,.035);border-radius:16px;padding:17px}
+.member .role{font-size:.7rem;letter-spacing:.13em;text-transform:uppercase;color:var(--cyan);font-weight:800}
+.member p{color:var(--muted);font-size:.92rem}
+.callout{border-left:3px solid var(--gold);padding:13px 18px;background:rgba(243,213,138,.065);border-radius:0 12px 12px 0;margin:18px 0;color:#f2e7c8}
+.note{color:var(--muted);font-size:.88rem}
+.timeline{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.timeline-card{position:relative;overflow:hidden;border-radius:18px;padding:22px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(117,217,255,.08),rgba(167,139,250,.07))}
+.timeline-card.z{border-top:3px solid var(--cyan)}
+.timeline-card.x{border-top:3px solid var(--violet)}
+.timeline-card h3{font-size:1.8rem}
+.timeline-card ul{padding-left:20px;color:#d4dbef}
+.timeline-card li{margin:7px 0}
+.rule-list{display:grid;gap:10px}
+.rule{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.025)}
+.rule b{color:var(--gold);min-width:26px}
+.season{margin:82px 0}
+.season-head{padding:28px;border-radius:22px;background:linear-gradient(110deg,rgba(167,139,250,.17),rgba(117,217,255,.08));border:1px solid var(--line);margin-bottom:24px}
+.season-head .number{font-size:.72rem;letter-spacing:.24em;color:var(--cyan);font-weight:900}
+.episode{margin:24px 0;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:rgba(13,17,34,.88);box-shadow:var(--shadow)}
+.episode summary{list-style:none;cursor:pointer;padding:23px 25px;display:flex;align-items:center;gap:16px;background:linear-gradient(100deg,rgba(167,139,250,.12),rgba(255,255,255,.015))}
+.episode summary::-webkit-details-marker{display:none}
+.ep-num{width:48px;height:48px;flex:0 0 48px;border-radius:14px;display:grid;place-items:center;background:rgba(117,217,255,.1);border:1px solid rgba(117,217,255,.25);color:var(--cyan);font-weight:900}
+.ep-title{font-size:1.22rem;font-weight:850}
+.ep-meta{font-size:.75rem;color:var(--muted)}
+.chevron{margin-left:auto;color:var(--gold);font-size:1.4rem;transition:transform .2s}
+details[open] .chevron{transform:rotate(180deg)}
+.episode-body{padding:10px 25px 28px}
+.episode-intro{color:#cbd4ed;font-size:1.02rem;border-bottom:1px solid var(--line);padding:8px 0 18px;margin-bottom:20px}
+.scene{margin:25px 0;padding:0 0 20px;border-bottom:1px dashed rgba(180,195,255,.18)}
+.scene:last-child{border-bottom:0}
+.scene-title{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.scene-index{color:var(--violet);font-size:.72rem;font-weight:900;letter-spacing:.12em}
+.stage{color:#aebbdc;font-style:italic}
+.dialogue{margin:12px 0 12px 16px;padding:11px 15px;border-left:2px solid rgba(117,217,255,.45);background:rgba(255,255,255,.025);border-radius:0 10px 10px 0}
+.dialogue p{margin:4px 0}
+.speaker{font-weight:900;color:var(--cyan);letter-spacing:.015em}
+.action{color:#c4cce2;font-style:italic}
+.battle{border:1px solid rgba(255,113,141,.22);background:linear-gradient(120deg,rgba(255,113,141,.065),rgba(167,139,250,.055));padding:18px;border-radius:14px;margin:16px 0}
+.battle h4{color:var(--red)}
+.quote{font-family:Georgia,serif;font-size:1.18rem;color:#f4e9c9;padding:18px 20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:20px 0}
+.controls{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}
+.control{background:#1a2340;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:9px 13px;font-size:.82rem}
+.control:hover{border-color:var(--cyan)}
+.searchbox{width:min(100%,420px);background:#0c1124;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 13px}
+.hidden{display:none!important}
+footer{border-top:1px solid var(--line);padding:40px 20px;text-align:center;color:var(--muted);background:rgba(0,0,0,.18)}
+footer strong{color:var(--gold)}
+@media(max-width:760px){.grid,.grid.three,.timeline{grid-template-columns:1fr}.topinner{align-items:flex-start;flex-direction:column}.nav{gap:3px}.nav a,.nav button{padding:6px 8px}.episode summary{padding:17px}.episode-body{padding:8px 17px 22px}.hero{min-height:70vh}}
+@media print{body{background:#fff;color:#111}.topbar,#progress,.controls{display:none!important}.hero{min-height:auto;padding:30px}.hero:before,.hero:after{display:none}h1,h2,h3,h4,.speaker,.section-kicker{color:#111!important}.panel,.episode,.member,.timeline-card,.season-head{background:#fff!important;color:#111!important;box-shadow:none;border:1px solid #aaa;break-inside:avoid}.episode{break-inside:auto}.episode summary{background:#eee;color:#111}.episode:not([open]) .episode-body{display:block}.episode-body,.lead,.note,.stage,.action,.member p,.timeline-card ul{color:#222}.dialogue,.battle,.callout{background:#f5f5f5;color:#111}.season{break-before:page}a{color:#111}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<header class="topbar">
+ <div class="topinner">
+  <div class="brand">STLNBO ARCHIVE / NEBULOUS</div>
+  <nav class="nav">
+   <a href="#premissa">Premissa</a><a href="#equipe">Equipe</a><a href="#deltas">Z & X DELTA</a>
+   <a href="#temporada1">Temporada I</a><a href="#temporada2">Temporada II</a><a href="#canon">Cânone</a>
+   <button onclick="window.print()">Imprimir / PDF</button>
+  </nav>
+ </div>
+</header>
+<section class="hero">
+ <div class="hero-content">
+  <div class="eyebrow">Uma saga Stellar Nebulous</div>
+  <h1>STELLAR Kid!Frost!<br>NEBULOUS<span>O CHAMADO DOS ESQUECIDOS</span></h1>
+  <p class="subtitle">Sete Frosts atravessam duas linhas temporais para conhecer histórias que quase ninguém lembra. Eles não querem herdar o protagonismo de ninguém. Querem construir o próprio.</p>
+  <div class="pills"><span class="pill">2 temporadas</span><span class="pill">6 episódios</span><span class="pill">Z DELTA</span><span class="pill">X DELTA</span><span class="pill">Stellar Retribution</span></div>
+  <div class="hero-mark">✦</div>
+ </div>
+</section>
+<main>
+<section id="premissa">
+ <div class="section-kicker">01 / Conceito central</div>
+ <h2>O chamado não é uma vingança. É uma escolha.</h2>
+ <p class="lead">Depois dos acontecimentos de <em>EVERYTHING THAT'S LEFT</em>, Kid!Frost! percebe que existem Frosts cujas histórias foram interrompidas, pouco exploradas ou deixadas à margem. Em vez de esperar que alguém os reconheça, ele decide reuni-los.</p>
+ <div class="panel">
+  <p>Kid funda a <strong>Stellar Retribution</strong> com uma ideia simples: personagens esquecidos também podem ter jornadas completas, decisões próprias, vitórias, derrotas e vínculos que não dependem da fama de outros Frosts.</p>
+  <p>A primeira missão da equipe é explorar a <strong>Z DELTA</strong> e a <strong>X DELTA</strong>, duas linhas temporais com registros e acontecimentos distintos. A viagem começa como uma expedição de descoberta. Aos poucos, os integrantes encontram ecos de suas próprias dúvidas e aprendem que versões diferentes de uma história podem coexistir.</p>
+  <p>Durante essa jornada, Ciel — o verdadeiro nome de Hydra!Frost! — percebe a movimentação da equipe. Sua obsessão continua sendo provar que pode vencer True!Frost!, mas True!Frost! não aparece nesta continuação. Ciel não é o motivo da fundação da equipe: é o adversário que a equipe decide enfrentar quando seus caminhos se cruzam.</p>
+ </div>
+ <div class="callout"><strong>Frase-tema:</strong> “Eles não foram reunidos para derrotar Hydra. Foram reunidos porque estavam cansados de serem esquecidos. E, quando decidiram enfrentá-lo, fizeram isso por escolha própria.”</div>
+</section>
+
+<section id="equipe">
+ <div class="section-kicker">02 / Elenco principal</div>
+ <h2>Stellar Retribution</h2>
+ <p class="lead">Sete integrantes, sete vontades. Kid é o fundador, mas a equipe não existe para transformar os outros em acompanhantes do protagonista.</p>
+ <div class="grid">
+  <article class="member"><div class="role">Fundador / protagonista</div><h3>Kid!Frost!</h3><p>Um Glaceon roxo que decide reunir os esquecidos. Sua jornada é aprender a liderar sem precisar ser o mais forte, sem fingir ter todas as respostas e sem transformar os companheiros em peças de um plano.</p></article>
+  <article class="member"><div class="role">Estratégia / equilíbrio</div><h3>Steel!Frost!</h3><p>Organizado, observador e ponderado. Começa ajudando a estruturar a equipe, mas precisa revelar ambições e opiniões próprias, inclusive quando discordar de Kid.</p></article>
+  <article class="member"><div class="role">Ofensiva / contradições</div><h3>B!Frost!</h3><p>Intenso e difícil de conduzir. Seu passado ligado ao controle do Game oferece um conflito pessoal, mas ele não será reduzido a uma única característica ou a uma função de combate.</p></article>
+  <article class="member"><div class="role">Identidade / imprevisibilidade</div><h3>Longsmoi</h3><p>Um Frost associado a registros incompletos e à sensação de não ocupar um lugar definido. Sua jornada é descobrir o que deseja ser, sem precisar copiar o caminho de outro personagem.</p></article>
+  <article class="member"><div class="role">Experiência / memória</div><h3>Mr G. Frost</h3><p>Ligado às origens de Mr G. Frost Adventures e às ramificações da Z DELTA. Sua experiência ajuda o grupo, mas ele também precisa encarar as diferenças entre suas próprias versões temporais.</p></article>
+  <article class="member"><div class="role">Análise / dimensão</div><h3>Ophanim!Frost!</h3><p>Observa padrões e instabilidades dimensionais. Sua jornada explora aquilo que nem mesmo sua capacidade de análise consegue prever, especialmente quando pessoas fazem escolhas inesperadas.</p></article>
+  <article class="member"><div class="role">Autonomia / percepção</div><h3>Moon!Frost!</h3><p>Não é apenas o elo emocional do grupo. Tem iniciativa, leitura de situações e confrontos próprios. Sua autonomia será demonstrada por decisões estratégicas e escolhas que alteram o rumo da missão.</p></article>
+  <article class="member"><div class="role">Antagonista principal</div><h3>Ciel / Hydra!Frost!</h3><p>O rival que quer provar que pode vencer True!Frost!. É competitivo, provocador e perigoso. Contra os amigos de True!Frost!, não se segura nem oferece vitórias simbólicas. Ele não fundou a equipe e não controla sua missão.</p></article>
+ </div>
+</section>
+
+<section id="deltas">
+ <div class="section-kicker">03 / Atlas temporal</div>
+ <h2>Duas linhas. Muitas histórias.</h2>
+ <div class="timeline">
+  <article class="timeline-card z">
+   <div class="eyebrow">Linha temporal</div><h3>Z DELTA</h3>
+   <p>A linha associada a <em>Mr G. Frost Adventures</em> e aos registros de 2022. Suas ramificações mostram que um mesmo evento pode gerar resultados diferentes, sem que uma versão precise apagar a outra.</p>
+   <ul>
+    <li><strong>Z DELTA 0:</strong> Mr G. Frost participa dos torneios do servidor World Collided. Uma rodada termina em derrota; após o reset, outra versão da rodada termina em vitória. Ambas são canônicas em ramificações distintas.</li>
+    <li><strong>Z DELTA 3:</strong> uma versão de Mr G. Frost torna-se sacerdote.</li>
+    <li><strong>Regra de leitura:</strong> Z DELTA possui diversas variantes Delta. Frost é uma exceção especial em suas versões dessa linha temporal.</li>
+   </ul>
+  </article>
+  <article class="timeline-card x">
+   <div class="eyebrow">Linha temporal</div><h3>X DELTA</h3>
+   <p>Registros iniciados em 2024, ligados às experiências de True!Frost!. A equipe investiga acontecimentos registrados, não convoca True!Frost! para participar da aventura.</p>
+   <ul>
+    <li><strong>X DELTA 1:</strong> confrontos e interações de roleplay envolvendo Superman, Lucifer Morningstar e Alastor.</li>
+    <li><strong>X DELTA 2:</strong> uma versão de True!Frost! enfrenta sozinha um confronto após um prazo espiritual de sete dias.</li>
+    <li><strong>X DELTA 3:</strong> registro de True!Frost!, HYDRA!Frost! e Satoru Gojo cooperando contra adversários.</li>
+    <li><strong>X DELTA 4:</strong> medo e dúvida passam a afetar as decisões de True!Frost!.</li>
+    <li><strong>X DELTA 10:</strong> registro associado ao descanso de True!Frost!.</li>
+   </ul>
+  </article>
+ </div>
+ <div class="callout"><strong>Importante:</strong> visitar um registro não significa reescrever o passado. As linhas temporais não são tratadas como erros a corrigir. Os acontecimentos coexistem e são investigados em seu próprio contexto.</div>
+</section>
+
+<section id="estrutura">
+ <div class="section-kicker">04 / Regras narrativas</div>
+ <h2>Princípios que mantêm a saga fiel ao cânone</h2>
+ <div class="rule-list">
+  <div class="rule"><b>01</b><div><strong>True!Frost! não aparece.</strong><br><span class="note">Não participa, não surge em hologramas ou cenas secretas e não resolve conflitos. A equipe pode estudar registros históricos sobre ele.</span></div></div>
+  <div class="rule"><b>02</b><div><strong>Ciel é Hydra!Frost!.</strong><br><span class="note">Ciel é seu verdadeiro nome. “Apogeu” não será usado como substituto de Ciel. Alpha!Apogeu! é uma entidade separada e não será confundida com ele.</span></div></div>
+  <div class="rule"><b>03</b><div><strong>A equipe escolhe enfrentar Hydra.</strong><br><span class="note">A Stellar Retribution nasce para dar espaço aos esquecidos. O confronto com Ciel acontece depois, por decisão dos integrantes.</span></div></div>
+  <div class="rule"><b>04</b><div><strong>Ciel não pega leve.</strong><br><span class="note">Ele luta seriamente contra os integrantes, inclusive contra os amigos de True!Frost!. Não concede vitórias para testar ou agradar o grupo.</span></div></div>
+  <div class="rule"><b>05</b><div><strong>Os sete têm protagonismo.</strong><br><span class="note">Cada integrante toma decisões, participa de conflitos e contribui de maneira indispensável. Kid é o centro da narrativa, não o único personagem importante.</span></div></div>
+  <div class="rule"><b>06</b><div><strong>Z DELTA e X DELTA permanecem distintas.</strong><br><span class="note">A saga explora as duas linhas sem inventar que são uma única cronologia ou apagar suas diferenças.</span></div></div>
+  <div class="rule"><b>07</b><div><strong>As batalhas são coletivas e cinematográficas.</strong><br><span class="note">As lutas têm fases, leitura de terreno, estratégias, reviravoltas, diálogos e consequências, no espírito épico de EVERYTHING THAT'S LEFT.</span></div></div>
+ </div>
+</section>
+
+<section class="season" id="temporada1">
+ <div class="season-head"><div class="number">TEMPORADA I / EPISÓDIOS 01–03</div><h2>O Chamado dos Esquecidos</h2><p class="lead">Fundação, exploração da Z DELTA e descoberta da X DELTA. A temporada termina quando os sete decidem encarar Ciel.</p></div>
+ <div class="controls"><button class="control" onclick="setSeason('temporada1',true)">Abrir temporada</button><button class="control" onclick="setSeason('temporada1',false)">Fechar temporada</button></div>
+
+ <details class="episode" open>
+  <summary><span class="ep-num">01</span><span><span class="ep-title">O Garoto que Chamou os Esquecidos</span><br><span class="ep-meta">Fundação · Kid!Frost! · Primeiro portal</span></span><span class="chevron">⌄</span></summary>
+  <div class="episode-body">
+   <p class="episode-intro">Em um espaço entre realidades, Kid encontra vestígios de histórias interrompidas. Em vez de procurar um lugar entre equipes já conhecidas, decide criar uma equipe onde os esquecidos possam escolher o próprio caminho.</p>
+   <div class="scene"><div class="scene-title"><span class="scene-index">CENA 01</span><h3>O arquivo silencioso</h3></div>
+    <p class="stage">Uma dimensão vazia. Plataformas antigas flutuam sobre um céu violeta. Páginas luminosas exibem nomes, fragmentos de batalhas e cenas sem conclusão. Kid!Frost! caminha entre elas, observando cada registro.</p>
+    <div class="dialogue"><p><span class="speaker">KID!FROST!:</span> — Tantas histórias... Algumas começaram com promessas enormes. Outras mal tiveram tempo de começar.</p><p><span class="speaker">KID!FROST!:</span> — E depois simplesmente pararam de falar delas.</p></div>
+    <p class="stage">Uma página se desfaz quando ele tenta tocá-la. Kid recua, mas não vai embora.</p>
+    <div class="dialogue"><p><span class="speaker">KID!FROST!:</span> — Eu não sei consertar tudo isso. Mas posso fazer alguma coisa com o que ainda existe.</p><p><span class="speaker">KID!FROST!:</span> — Não quero que ninguém precise pedir permissão para ter uma história.</p></div>
+   </div>
+   <div class="scene"><div class="scene-title"><span class="scene-index">CENA 02</span><h3>A proposta a Steel</h3></div>
+    <p class="stage">Em uma estação dimensional desativada, Steel!Frost! examina mapas e mecanismos. Kid chega com um pequeno mapa de rotas.</p>
+    <div class="dialogue"><p><span class="speaker">STEEL!FROST!:</span> — Você atravessou uma região instável para me encontrar. Espero que tenha uma razão.</p><p><span class="speaker">KID!FROST!:</span> — Quero montar uma equipe. Não uma equipe dos mais famosos. Uma equipe dos que ainda têm coisas para viver.</p><p><span class="speaker">STEEL!FROST!:</span> — Você está oferecendo uma missão ou uma ideia?</p><p><span class="speaker">KID!FROST!:</span> — Uma ideia que precisa virar alguma coisa.</p><p><span class="speaker">STEEL!FROST!:</span> — E por que você seria o líder?</p><p><span class="speaker">KID!FROST!:</span> — Não tenho certeza de que sei liderar. Mas fui eu que comecei a procurar vocês. Posso assumir essa responsabilidade.</p><p><span class="speaker">STEEL!FROST!:</span> — Pelo menos não está fingindo ter todas as respostas. Vou ajudar a organizar a equipe. Mas vou discordar de você quando for necessário.</p><p><span class="speaker">KID!FROST!:</span> — É exatamente o que eu quero.</p></div>
+   </div>
+   <div class="scene"><div class="scene-title"><span class="scene-index">CENA 03</span><h3>Convites que não são ordens</h3></div>
+    <p class="stage">Uma sequência de encontros em diferentes lugares. Kid não promete poder ou fama; oferece escolha.</p>
+    <div class="dialogue"><p><span class="speaker">B!FROST!:</span> — Uma equipe? Você sabe que não sou exatamente fácil de conduzir.</p><p><span class="speaker">KID!FROST!:</span> — Ainda bem. Não estou procurando cópias de mim.</p><p><span class="speaker">B!FROST!:</span> — E se eu decidir sair?</p><p><span class="speaker">KID!FROST!:</span> — A porta vai continuar aberta. Não quero prender ninguém aqui.</p></div>
+    <div class="dialogue"><p><span class="speaker">LONGSMOI:</span> — E se eu não tiver nada especial para oferecer?</p><p><span class="speaker">KID!FROST!:</span> — Então vamos descobrir o que você quer oferecer. Não vou decidir isso por você.</p><p><span class="speaker">LONGSMOI:</span> — Você fala como se fosse simples.</p><p><span class="speaker">KID!FROST!:</span> — Não é simples. Só acho que vale tentar.</p></div>
+    <div class="dialogue"><p><span class="speaker">MR G. FROST:</span> — Você quer que eu volte a participar de uma aventura?</p><p><span class="speaker">KID!FROST!:</span> — Quero que participe de uma história nova. Sua experiência pode ajudar, mas não quero que fique preso ao papel de veterano.</p><p><span class="speaker">MR G. FROST:</span> — Essa resposta é melhor do que eu esperava.</p></div>
+    <div class="dialogue"><p><span class="speaker">OPHANIM!FROST!:</span> — Você está reunindo indivíduos sem conhecer completamente suas capacidades.</p><p><span class="speaker">KID!FROST!:</span> — É por isso que quero conhecê-los.</p><p><span class="speaker">OPHANIM!FROST!:</span> — Uma motivação curiosa. Aceito observar o desenvolvimento dessa iniciativa.</p></div>
+    <div class="dialogue"><p><span class="speaker">MOON!FROST!:</span> — Você acredita que todos nós podemos construir algo juntos?</p><p><span class="speaker">KID!FROST!:</span> — Não preciso que todos pensem igual. Só preciso que ninguém tenha que desaparecer para que outra pessoa brilhe.</p><p><span class="speaker">MOON!FROST!:</span> — Então eu quero participar. Mas não serei apenas a pessoa que mantém todos unidos. Também quero escolher minhas próprias batalhas.</p><p><span class="speaker">KID!FROST!:</span> — Combinado.</p></div>
+   </div>
+   <div class="scene"><div class="scene-title"><span class="scene-index">CENA 04</span><h3>O nome da equipe</h3></div>
+    <p class="stage">Os sete estão reunidos na estação. Um mapa estelar ocupa o centro da sala.</p>
+    <div class="dialogue"><p><span class="speaker">STEEL!FROST!:</span> — Precisamos de um nome e de uma finalidade que todos aceitem.</p><p><span class="speaker">B!FROST!:</span> — Só não escolham algo que pareça uma organização de brinquedo.</p><p><span class="speaker">LONGSMOI:</span> — Você reclama antes mesmo de ouvir as opções.</p><p><span class="speaker">MOON!FROST!:</span> — O nome deveria lembrar que ainda temos um caminho pela frente.</p><p><span class="speaker">KID!FROST!:</span> — Stellar Retribution.</p><p><span class="speaker">MR G. FROST:</span> — Retribution pode soar como vingança.</p><p><span class="speaker">KID!FROST!:</span> — Não é vingança contra alguém. É uma resposta à ideia de que algumas histórias não merecem continuar.</p><p><span class="speaker">OPHANIM!FROST!:</span> — Então que o nome seja registrado.</p></div>
+    <p class="stage">Steel ativa o mapa. Sete pontos luminosos se acendem e formam uma constelação.</p>
+    <div class="quote">“Não somos substitutos. Somos sete histórias que decidiram continuar.”</div>
+   </div>
+   <div class="scene"><div class="scene-title"><span class="scene-index">CENA 05</span><h3>O primeiro destino</h3></div>
+    <p class="stage">Ophanim identifica uma sequência de coordenadas antigas. Uma delas contém a assinatura de uma linha temporal chamada Z DELTA.</p>
+    <div class="dialogue"><p><span class="speaker">OPHANIM!FROST!:</span> — Há registros temporais associados a Mr G. Frost Adventures. Data inicial: 2022.</p><p><span class="speaker">MR G. FROST:</span> — Z DELTA...</p><p><span class="speaker">KID!FROST!:</span> — Você conhece?</p><p><span class="speaker">MR G. FROST:</span> — Conheço parte do que aconteceu. Mas não todas as ramificações.</p><p><span class="speaker">STEEL!FROST!:</span> — Então essa será nossa primeira expedição. Sem alterar os registros.</p><p><span class="speaker">KID!FROST!:</span> — Vamos conhecer as histórias antes de decidir o que significam.</p></div>
+    <p class="stage">O portal se abre. Os sete atravessam juntos.</p>
+   </div>
+  </div>
+ </details>
+
+ <details class="episode">
+  <summary><span class="ep-num">02</span><span><span class="ep-title">Ecos da Z DELTA</span><br><span class="ep-meta">Mr G. Frost Adventures · Torneios · Ramificações</span></span><span class="chevron">⌄</span></summary>
+  <div class="episode-body">
+   <p class="episode-intro">A equipe chega à Z DELTA e descobre que os registros de Mr G. Frost não formam uma única sequência linear. Duas versões do torneio coexistem: uma termina em derrota, outra em vitória, após o reset do servidor.</p>
+   <div class="scene"><div class="scene-title"><span class="scene-index">CENA 01</span><h3>Chegada à Z DELTA</h3></div>
+    <p class="stage">O portal se fecha sobre uma arena antiga. No céu, fragmentos de datas e identificadores flutuam como constelações.</p>
+    <div class="dialogue"><p><span class="speaker">LONGSMOI:</span> — Parece que estamos dentro de uma lembrança que não terminou de carregar.</p><p><span class="speaker">OPHANIM!FROST!:</span> — Não é apenas uma lembrança. A linha contém ramificações preservadas.</p><p><span class="speaker">KID!FROST!:</span> — Então podemos observar sem escolher uma versão como se a outra fosse falsa?</p><p><span class="speaker">STEEL!FROST!:</span> — Essa deve ser nossa regra. Registrar, comparar e não interferir.</p><p><span class="speaker">MR G. FROST:</span> — Bem-vindos à Z DELTA.</p></div>
+   </div>
+   <div class="scene"><div class="scene-title"><span class="scene-index">CENA 02</span><h3>O torneio que terminou em derrota</h3></div>
+    <p class="stage">A primeira ramificação se abre. A equipe observa um torneio do servidor World Collided. Mr G. Frost participa, luta e acaba perdendo a rodada decisiva.</p>
+    <div class="battle"><h4>Sequência de combate — Rodada Z0-A</h4><p>O combate é apresentado como registro histórico, não como uma luta que os visitantes podem alterar. A arena vibra com cada impacto. Mr G. Frost tenta mudar a estratégia, mas o adversário antecipa sua última investida. O sinal final encerra a rodada.</p></div>
+    <div class="dialogue"><p><span class="speaker">KID!FROST!:</span> — Você perdeu aqui.</p><p><span class="speaker">MR G. FROST:</span> — Sim. Essa rodada terminou assim.</p><p><span class="speaker">B!FROST!:</span> — E isso é tudo? Não existe uma continuação em que você vence?</p><p><span class="speaker">MR G. FROST:</span> — Espere para ver.</p><p><span class="speaker">MOON!FROST!:</span> — Você não parece envergonhado.</p><p><span class="speaker">MR G. FROST:</span> — Por que estaria? Perder foi parte daquela experiência. Não apaga o que fiz antes nem o que aconteceu depois em outra ramificação.</p></div>
+   </div>
+   <div class="scene"><div class="scene-title"><span class="scene-index">CENA 03</span><h3>O reset e a segunda rodada</h3></div>
+    <p class="stage">O cenário se desfaz em linhas. Um reset temporal recompõe a arena e os participantes. A nova rodada apresenta outro resultado: Mr G. Frost vence o torneio.</p>
+    <div class="battle"><h4>Sequência de combate — Rodada Z0-B</h4><p>O ritmo da luta é diferente. Mr G. Frost reconhece uma abertura que não aproveitou na outra versão. Ele muda sua abordagem, resiste à pressão e conquista a vitória. O público da ramificação reage, enquanto a arena se ilumina.</p></div>
+    <div class="dialogue"><p><span class="speaker">LONGSMOI:</span> — Então agora você venceu o mesmo torneio?</p><p><span class="speaker">MR G. FROST:</span> — Em outra rodada, depois do reset, sim.</p><p><span class="speaker">STEEL!FROST!:</span> — Não é contradição se estamos observando ramificações diferentes.</p><p><span class="speaker">KID!FROST!:</span> — As duas experiências são canônicas. Uma não precisa destruir a outra.</p><p><span class="speaker">B!FROST!:</span> — Admito que isso é bem mais interessante do que escolher um vencedor definitivo.</p></div>
+   </div>
+   <div class="scene"><div class="scene-title"><span class="scene-index">CENA 04</span><h3>Z DELTA 3 — O sacerdote</h3></div>
+    <p class="stage">A equipe atravessa outra ramificação e encontra uma versão de Mr G. Frost que escolheu uma vida religiosa e se tornou sacerdote. O lugar é silencioso, cercado por vitrais e luz suave.</p>
+    <div class="dialogue"><p><span class="speaker">MOON!FROST!:</span> — Você parece diferente. Mais sereno.</p><p><span class="speaker">MR G. FROST:</span> — Essa versão viveu outras experiências. Suas prioridades tomaram outro rumo.</p><p><span class="speaker">KID!FROST!:</span> — Você sente que deixou de ser você?</p><p><span class="speaker">MR G. FROST:</span> — Não. Uma trajetória diferente não apaga minha identidade. Ela mostra outra maneira de vivê-la.</p><p><span class="speaker">OPHANIM!FROST!:</span> — A ramificação é estável. Não há sinal de substituição entre as versões.</p><p><span class="speaker">LONGSMOI:</span> — Então ninguém precisa escolher uma única versão para merecer existir.</p></div>
+   </div>
+   <div class="scene"><div class="scene-title"><span class="scene-index">CENA 05</span><h3>O que a Z DELTA ensina</h3></div>
+    <p class="stage">A equipe retorna ao portal. Kid observa as duas gravações do torneio lado a lado.</p>
+    <div class="dialogue"><p><span class="speaker">KID!FROST!:</span> — Eu achava que uma história precisava de um resultado definitivo para fazer sentido.</p><p><span class="speaker">MR G. FROST:</span> — Às vezes, o sentido está justamente nas diferenças.</p><p><span class="speaker">STEEL!FROST!:</span> — Nossa próxima parada é a X DELTA. Os registros parecem mais difíceis de interpretar.</p><p><span class="speaker">OPHANIM!FROST!:</span> — Há eventos associados a confrontos, escolhas e encerramentos. Recomendo cautela.</p><p><span class="speaker">KID!FROST!:</span> — Vamos com cuidado. Mas vamos.</p></div>
+   </div>
+  </div>
+ </details>
+
+ <details class="episode">
+  <summary><span class="ep-num">03</span><span><span class="ep-title">Os Registros da X DELTA</span><br><span class="ep-meta">2024 · Memória · Escolhas · Primeiro encontro com Ciel</span></span><span class="chevron">⌄</span></summary>
+  <div class="episode-body">
+   <p class="episode-intro">A X DELTA apresenta experiências intensas ligadas a True!Frost!. A equipe não encontra o personagem: encontra registros, lugares e consequências. Ao final, Ciel aparece e a Stellar Retribution decide enfrentá-lo.</p>
+   <div class="scene"><div class="scene-title"><span class="scene-index">CENA 01</span><h3>Uma linha temporal diferente</h3></div>
+    <p class="stage">O portal abre para um céu escuro, atravessado por linhas vermelhas e violetas. Símbolos de 2024 surgem em painéis suspensos.</p>
+    <div class="dialogue"><p><span class="speaker">OPHANIM!FROST!:</span> — X DELTA. Os registros começam em 2024.</p><p><span class="speaker">STEEL!FROST!:</span> — Vamos separar fatos documentados, interpretações e lembranças de roleplay.</p><p><span class="speaker">B!FROST!:</span> — Por quê?</p><p><span class="speaker">STEEL!FROST!:</span> — Porque não vamos transformar contextos diferentes em uma única batalha só para simplificar.</p><p><span class="speaker">KID!FROST!:</span> — Exatamente. Queremos entender o que cada registro significa.</p></div>
+   </div>
+   <div class="scene"><div class="scene-title"><span class="scene-index">CENA 02</span><h3>X DELTA 1 — Confrontos e interpretação</h3></div>
+    <p class="stage">Um painel mostra fragmentos de confrontos e interações de roleplay envolvendo Superman, Lucifer Morningstar e Alastor. Não há personagens presentes no local: apenas registros históricos.</p>
+    <div class="dialogue"><p><span class="speaker">B!FROST!:</span> — Esses registros parecem misturar escalas completamente diferentes.</p><p><span class="speaker">OPHANIM!FROST!:</span> — Porque não são apenas medidas de força. Há interpretação, regras de servidor e decisões de participantes.</p><p><span class="speaker">MOON!FROST!:</span> — Então não podemos tratar tudo como se fosse um ranking universal.</p><p><span class="speaker">KID!FROST!:</span> — Nem precisamos. O que importa é o que aquela experiência significou para quem participou.</p></div>
+   </div>
+   <div class="scene"><div class="scene-title"><span class="scene-index">CENA 03</span><h3>X DELTA 2 — Sete dias</h3></div>
+    <p class="stage">A equipe encontra um registro de um confronto em que uma versão de True!Frost! foi a única a comparecer. O arquivo registra um prazo espiritual de sete dias e o encerramento daquela experiência.</p>
+    <div class="dialogue"><p><span class="speaker">MOON!FROST!:</span> — Ele estava sozinho?</p><p><span class="speaker">MR G. FROST:</span> — Segundo o registro, sim.</p><p><span class="speaker">LONGSMOI:</span> — E ninguém apareceu para ajudar?</p><p><span class="speaker">STEEL!FROST!:</span> — Não podemos inventar o que não está registrado. Só podemos reconhecer o que o arquivo mostra.</p><p><span class="speaker">KID!FROST!:</span> — Então talvez seja isso que precisamos aprender. Ninguém deveria precisar enfrentar tudo sozinho.</p><p><span class="speaker">B!FROST!:</span> — Você está falando da equipe?</p><p><span class="speaker">KID!FROST!:</span> — Estou falando de escolha. Se um de nós pedir ajuda, os outros precisam ouvir.</p></div>
+   </div>
+   <div class="scene"><div class="scene-title"><span class="scene-index">CENA 04</span><h3>X DELTA 3 — Uma aliança inesperada</h3></div>
+    <p class="stage">O registro seguinte mostra True!Frost!, HYDRA!Frost! e Satoru Gojo cooperando contra adversários. A gravação é antiga e permanece isolada do presente da aventura.</p>
+    <div class="dialogue"><p><span class="speaker">STEEL!FROST!:</span> — Eles já lutaram do mesmo lado.</p><p><span class="speaker">B!FROST!:</span> — E agora Ciel quer provar que consegue vencer True.</p><p><span class="speaker">MR G. FROST:</span> — Uma relação pode mudar com o tempo. O registro não determina o presente.</p><p><span class="speaker">KID!FROST!:</span> — Talvez conhecer o passado explique parte do conflito. Mas não nos dá o direito de decidir o que Ciel deve sentir.</p><p><span class="speaker">MOON!FROST!:</span> — Podemos compreender a história sem concordar com as escolhas dele.</p></div>
+   </div>
+   <div class="scene"><div class="scene-title"><span class="scene-index">CENA 05</span><h3>X DELTA 4 e X DELTA 10 — Medo, dúvida e descanso</h3></div>
+    <p class="stage">Dois registros aparecem. O primeiro mostra que medo e dúvida passaram a afetar decisões de True!Frost!. O segundo, X DELTA 10, está associado ao descanso dele. Nenhuma figura aparece; são arquivos visuais e textuais.</p>
+    <div class="dialogue"><p><span class="speaker">KID!FROST!:</span> — Eu pensava que ser protagonista significava sempre saber o que fazer.</p><p><span class="speaker">STEEL!FROST!:</span> — Não significa.</p><p><span class="speaker">MOON!FROST!:</span> — Significa continuar escolhendo mesmo quando não sabemos tudo.</p><p><span class="speaker">LONGSMOI:</span> — E aceitar que até personagens importantes podem sentir dúvida.</p><p><span class="speaker">MR G. FROST:</span> — Um registro de descanso também merece ser respeitado. Nem toda história precisa terminar em outra batalha.</p></div>
+   </div>
+   <div class="scene"><div class="scene-title"><span class="scene-index">CENA 06</span><h3>Ciel observa a expedição</h3></div>
+    <p class="stage">Quando a equipe deixa o arquivo X DELTA 10, uma presença surge no limite da passagem. Ciel observa os sete. Não há projeção, aparição ou participação de True!Frost! nesta cena.</p>
+    <div class="dialogue"><p><span class="speaker">CIEL:</span> — Então são vocês que estão passeando pelos registros.</p><p><span class="speaker">KID!FROST!:</span> — Estamos explorando. Não precisamos da sua autorização.</p><p><span class="speaker">CIEL:</span> — Corajoso. Ou imprudente.</p><p><span class="speaker">B!FROST!:</span> — Você veio até aqui só para comentar?</p><p><span class="speaker">CIEL:</span> — Vim descobrir quem são os Frosts que decidiram caminhar ao lado daqueles registros.</p><p><span class="speaker">MOON!FROST!:</span> — Não somos registros de ninguém. Somos uma equipe.</p><p><span class="speaker">CIEL:</span> — Uma equipe formada por esquecidos. Que interessante.</p><p><span class="speaker">KID!FROST!:</span> — Nosso nome é Stellar Retribution. E não somos um capítulo secundário da vida de outra pessoa.</p></div>
+    <p class="stage">Ciel sorri de maneira provocadora e mede a distância entre os integrantes.</p>
+    <div class="dialogue"><p><span class="speaker">CIEL:</span> — Eu quero provar que posso vencer True!Frost!. E vocês são parte do caminho que ele deixou para trás.</p><p><span class="speaker">STEEL!FROST!:</span> — Não somos degraus para o seu objetivo.</p><p><span class="speaker">CIEL:</span> — Então me impeçam.</p><p><span class="speaker">KID!FROST!:</span> — Nós decidimos enfrentar você. Não porque queremos provar alguma coisa para True!Frost!, mas porque não vamos deixar você escolher o valor das nossas histórias.</p><p><span class="speaker">CIEL:</span> — Hah. Finalmente uma resposta que vale a pena ouvir.</p></div>
+    <div class="quote">“A expedição começou para conhecer os esquecidos. O confronto começou porque os próprios esquecidos escolheram não recuar.”</div>
+   </div>
+  </div>
+ </details>
+</section>
+
+<section class="season" id="temporada2">
+ <div class="season-head"><div class="number">TEMPORADA II / EPISÓDIOS 04–06</div><h2>NEBULOUS: A Retribuição Estelar</h2><p class="lead">A exploração se transforma em confronto. Ciel não facilita, a equipe enfrenta suas próprias diferenças e Kid aprende que liderar é confiar nas escolhas dos outros.</p></div>
+ <div class="controls"><button class="control" onclick="setSeason('temporada2',true)">Abrir temporada</button><button class="control" onclick="setSeason('temporada2',false)">Fechar temporada</button></div>
+
+ <details class="episode" open>
+  <summary><span class="ep-num">04</span><span><span class="ep-title">O Inimigo que Não Recua</span><br><span class="ep-meta">Primeiro confronto completo · Confiança · Estratégia</span></span><span class="chevron">⌄</span></summary>
+  <div class="episode-body">
+   <p class="episode-intro">Depois do encontro na X DELTA, Ciel segue a Stellar Retribution até uma região neutra entre as duas linhas temporais. A equipe aceita o confronto por decisão própria. Ciel não pretende moderar sua força.</p>
+   <div class="scene"><div class="scene-title"><span class="scene-index">CENA 01</span><h3>Uma arena entre linhas</h3></div>
+    <p class="stage">A equipe chega a uma plataforma suspensa entre Z DELTA e X DELTA. Duas correntes de energia se cruzam ao longe. Steel instala marcadores de estabilidade; Ophanim monitora a dimensão.</p>
+    <div class="dialogue"><p><span class="speaker">STEEL!FROST!:</span> — Se a luta danificar a passagem, podemos perder a rota de retorno.</p><p><span class="speaker">OPHANIM!FROST!:</span> — Estabeleci âncoras dimensionais. Elas não garantem segurança absoluta, mas reduzem o risco de colapso.</p><p><span class="speaker">KID!FROST!:</span> — Ninguém precisa lutar se não quiser. A decisão continua sendo de cada um.</p><p><span class="speaker">B!FROST!:</span> — Eu vim até aqui. Não vou fingir que não quero enfrentá-lo.</p><p><span class="speaker">MOON!FROST!:</span> — Eu também escolhi estar aqui. Mas não vou seguir um plano que coloque todos em risco só para terminar rápido.</p><p><span class="speaker">KID!FROST!:</span> — Então lutaremos juntos e continuaremos pensando juntos.</p></div>
+   </div>
+   <div class="scene"><div class="scene-title"><span class="scene-index">CENA 02</span><h3>Ciel chega</h3></div>
+    <p class="stage">Uma abertura vermelha e violeta rasga o céu. Ciel atravessa a passagem sem pressa. Sua energia altera a pressão do ambiente.</p>
+    <div class="dialogue"><p><span class="speaker">CIEL:</span> — Vocês escolheram um lugar interessante para cair.</p><p><span class="speaker">KID!FROST!:</span> — Não caímos. Viemos por vontade própria.</p><p><span class="speaker">CIEL:</span> — Então não reclamem do resultado.</p><p><span class="speaker">MR G. FROST:</span> — Ninguém aqui espera que você facilite.</p><p><span class="speaker">CIEL:</span> — Ótimo. Porque eu não vou.</p></div>
+   </div>
+   <div class="scene"><div class="scene-title"><span class="scene-index">CENA 03</span><h3>Primeira fase — pressão total</h3></div>
+    <div class="battle"><h4>Batalha cinematográfica / Fase I</h4><p>Ciel avança em velocidade explosiva. Steel ergue uma defesa em camadas, mas o impacto o empurra para trás. B!Frost! intercepta a sequência seguinte e é obrigado a mudar de posição. Moon lê a trajetória do segundo ataque e avisa o grupo antes que a formação seja atingida.</p><p>Longsmoi usa o terreno fragmentado para criar rotas de aproximação. Mr G. Frost mantém os integrantes em movimento. Ophanim sustenta as âncoras dimensionais enquanto Kid procura uma abertura.</p></div>
+    <div class="dialogue"><p><span class="speaker">STEEL!FROST!:</span> — Ele está quebrando nossa formação antes de atacar o centro!</p><p><span class="speaker">MOON!FROST!:</span> — Não tentem bloquear tudo! Desloquem-se quando ele mudar o ângulo!</p><p><span class="speaker">B!FROST!:</span> — Eu consigo segurá-lo!</p><p><span class="speaker">MR G. FROST:</span> — Segurar não significa enfrentar sozinho!</p><p><span class="speaker">CIEL:</span> — Vocês falam demais durante uma luta.</p><p><span class="speaker">KID!FROST!:</span> — E você está prestando atenção demais no que falamos!</p></div>
+   </div>
+   <div class="scene"><div class="scene-title"><span class="scene-index">CENA 04</span><h3>Segunda fase — a leitura de Moon</h3></div>
+    <p class="stage">Ciel muda o ritmo e começa a alternar investidas diretas com ataques de área. Moon percebe que ele usa as pausas para induzir respostas precipitadas.</p>
+    <div class="dialogue"><p><span class="speaker">MOON!FROST!:</span> — Ele quer que a gente reaja ao primeiro movimento. O segundo é o verdadeiro ataque.</p><p><span class="speaker">STEEL!FROST!:</span> — Consegue prever a próxima mudança?</p><p><span class="speaker">MOON!FROST!:</span> — Não todas. Mas consigo identificar quando ele está nos conduzindo.</p><p><span class="speaker">KID!FROST!:</span> — Então vamos usar isso. Moon, escolha o momento.</p><p><span class="speaker">MOON!FROST!:</span> — Não quero que me deem responsabilidade só porque sou boa em observar. Quero decidir quando agir.</p><p><span class="speaker">KID!FROST!:</span> — Você decide.</p></div>
+    <div class="battle"><h4>Contra-ataque coordenado</h4><p>Moon sinaliza uma falsa abertura. Longsmoi muda a rota, Steel desloca as barreiras e B!Frost! força Ciel a reposicionar-se. Kid entra no intervalo criado, mas Ciel percebe a manobra e bloqueia o golpe. A equipe não vence a fase, mas força Ciel a abandonar o ritmo confortável.</p></div>
+    <div class="dialogue"><p><span class="speaker">CIEL:</span> — Então vocês conseguem aprender no meio da luta.</p><p><span class="speaker">MOON!FROST!:</span> — E você consegue perceber isso. Não somos tão previsíveis quanto pensou.</p></div>
+   </div>
+   <div class="scene"><div class="scene-title"><span class="scene-index">CENA 05</span><h3>Terceira fase — Kid assume o risco</h3></div>
+    <p class="stage">A pressão da batalha começa a desestabilizar uma das âncoras. Ophanim alerta que a plataforma pode se fragmentar.</p>
+    <div class="dialogue"><p><span class="speaker">OPHANIM!FROST!:</span> — Uma âncora está perdendo estabilidade. Precisamos reduzir a interferência.</p><p><span class="speaker">STEEL!FROST!:</span> — Se recuarmos agora, Ciel terá o campo livre.</p><p><span class="speaker">KID!FROST!:</span> — Então não vamos recuar todos. Ophanim, proteja a âncora. Mr G., ajude Steel. Moon, mantenha a leitura. B, Longsmoi, comigo.</p><p><span class="speaker">B!FROST!:</span> — Finalmente um plano que não é só ficar na defensiva.</p></div>
+    <div class="battle"><h4>Clímax do episódio</h4><p>Kid e B atacam em sequência, não para derrotar Ciel, mas para abrir espaço. Longsmoi altera a rota de aproximação. Ciel bloqueia dois ataques e responde com uma onda de energia que separa o trio. Kid é lançado contra uma plataforma, mas se recupera. A equipe consegue estabilizar a âncora e impedir que a passagem colapse.</p></div>
+    <div class="dialogue"><p><span class="speaker">CIEL:</span> — Vocês preferiram salvar a passagem em vez de continuar me atacando.</p><p><span class="speaker">KID!FROST!:</span> — A missão não é vencer uma luta e perder tudo o que viemos construir.</p><p><span class="speaker">CIEL:</span> — Então sua prioridade é a equipe.</p><p><span class="speaker">KID!FROST!:</span> — Minha prioridade é não transformar meus amigos em ferramentas.</p></div>
+   </div>
+   <div class="scene"><div class="scene-title"><span class="scene-index">CENA 06</span><h3>O fim do primeiro confronto</h3></div>
+    <p class="stage">Ciel permanece de pé. A equipe está cansada e a arena, danificada. Ele poderia continuar, mas observa a formação reconstruída.</p>
+    <div class="dialogue"><p><span class="speaker">CIEL:</span> — Não confundam isso com uma vitória.</p><p><span class="speaker">B!FROST!:</span> — Ninguém disse que vencemos.</p><p><span class="speaker">CIEL:</span> — Vocês protegeram uns aos outros, mas ainda não sabem como me superar.</p><p><span class="speaker">KID!FROST!:</span> — Não precisamos resolver tudo hoje.</p><p><span class="speaker">CIEL:</span> — Eu preciso provar uma coisa. E não vou parar porque vocês decidiram formar um grupo.</p><p><span class="speaker">MOON!FROST!:</span> — Então vai ter que lidar com o fato de que nós também decidimos continuar.</p></div>
+    <p class="stage">Ciel parte. A equipe permanece na plataforma, sabendo que o primeiro confronto não encerrou nada.</p>
+   </div>
+  </div>
+ </details>
+
+ <details class="episode">
+  <summary><span class="ep-num">05</span><span><span class="ep-title">Todas as Histórias Importam</span><br><span class="ep-meta">Conflitos internos · Retorno aos registros · A ofensiva de Ciel</span></span><span class="chevron">⌄</span></summary>
+  <div class="episode-body">
+   <p class="episode-intro">A derrota não aconteceu, mas a equipe percebe que sobreviver a um confronto não é o mesmo que estar preparada. As diferenças entre os integrantes vêm à tona. Ciel volta a atacar, e cada Frost precisa decidir o que significa fazer parte da Stellar Retribution.</p>
+   <div class="scene"><div class="scene-title"><span class="scene-index">CENA 01</span><h3>Depois da arena</h3></div>
+    <p class="stage">Na estação, Steel revisa os danos. B!Frost! está irritado com a interrupção do combate. Kid observa o mapa temporal em silêncio.</p>
+    <div class="dialogue"><p><span class="speaker">B!FROST!:</span> — A gente tinha uma abertura. Podíamos ter pressionado mais.</p><p><span class="speaker">STEEL!FROST!:</span> — E perdido a passagem inteira.</p><p><span class="speaker">B!FROST!:</span> — Talvez fosse um preço aceitável.</p><p><span class="speaker">MOON!FROST!:</span> — Para você decidir sozinho?</p><p><span class="speaker">B!FROST!:</span> — Eu estava falando de vencer!</p><p><span class="speaker">KID!FROST!:</span> — E eu estava falando de não abandonar a razão pela qual começamos.</p><p><span class="speaker">B!FROST!:</span> — Às vezes parece que você tem medo de escolher uma luta.</p><p><span class="speaker">KID!FROST!:</span> — Tenho medo de escolher por todos. Existe diferença.</p></div>
+   </div>
+   <div class="scene"><div class="scene-title"><span class="scene-index">CENA 02</span><h3>Longsmoi e os registros incompletos</h3></div>
+    <p class="stage">Longsmoi encontra um registro sem título em um dos arquivos trazidos da Z DELTA. Seu nome aparece parcialmente, mas os dados não definem uma trajetória completa.</p>
+    <div class="dialogue"><p><span class="speaker">LONGSMOI:</span> — Até aqui eu continuo sendo um espaço em branco.</p><p><span class="speaker">MR G. FROST:</span> — Um arquivo incompleto não é uma pessoa incompleta.</p><p><span class="speaker">LONGSMOI:</span> — É fácil dizer isso quando sua história tem várias versões documentadas.</p><p><span class="speaker">MR G. FROST:</span> — Eu tenho registros diferentes. Isso não significa que eles expliquem tudo sobre mim.</p><p><span class="speaker">LONGSMOI:</span> — Então posso escrever alguma coisa que não estava no arquivo?</p><p><span class="speaker">KID!FROST!:</span> — Você pode escolher o que faz daqui para frente. Não precisa pedir que um registro antigo autorize isso.</p></div>
+   </div>
+   <div class="scene"><div class="scene-title"><span class="scene-index">CENA 03</span><h3>Ophanim encontra uma interferência</h3></div>
+    <p class="stage">Ophanim detecta uma perturbação entre os caminhos de Z DELTA e X DELTA. Não é uma fusão das linhas, mas uma interferência provocada por uma passagem energética instável.</p>
+    <div class="dialogue"><p><span class="speaker">OPHANIM!FROST!:</span> — A interferência não altera os acontecimentos registrados. Está afetando apenas as rotas entre os arquivos.</p><p><span class="speaker">STEEL!FROST!:</span> — Alguém está usando a passagem?</p><p><span class="speaker">OPHANIM!FROST!:</span> — A assinatura se aproxima da energia de Ciel.</p><p><span class="speaker">MOON!FROST!:</span> — Ele quer nos impedir de continuar explorando?</p><p><span class="speaker">KID!FROST!:</span> — Ou quer nos obrigar a encontrá-lo. De qualquer forma, não vamos abandonar os registros.</p></div>
+   </div>
+   <div class="scene"><div class="scene-title"><span class="scene-index">CENA 04</span><h3>Mr G. e o peso de ser veterano</h3></div>
+    <p class="stage">Mr G. Frost observa a gravação da versão sacerdote. Ele fecha o arquivo e se afasta do grupo.</p>
+    <div class="dialogue"><p><span class="speaker">KID!FROST!:</span> — Você está bem?</p><p><span class="speaker">MR G. FROST:</span> — Às vezes vocês me olham como se eu já soubesse como tudo termina.</p><p><span class="speaker">KID!FROST!:</span> — Eu não espero isso de você.</p><p><span class="speaker">MR G. FROST:</span> — Então preciso lembrar a mim mesmo. Minha experiência pode ajudar, mas não me torna responsável por decidir o destino de todos.</p><p><span class="speaker">KID!FROST!:</span> — Você também faz parte da equipe. Não precisa ser apenas o veterano.</p><p><span class="speaker">MR G. FROST:</span> — Obrigado. Eu precisava ouvir isso.</p></div>
+   </div>
+   <div class="scene"><div class="scene-title"><span class="scene-index">CENA 05</span><h3>A ofensiva de Ciel</h3></div>
+    <p class="stage">A estação é atingida por uma sequência de pulsos vermelhos. Ciel surge na entrada, decidido a não permitir que o grupo escolha o ritmo do encontro.</p>
+    <div class="dialogue"><p><span class="speaker">CIEL:</span> — Vocês passaram tempo demais conversando.</p><p><span class="speaker">B!FROST!:</span> — Estava esperando você.</p><p><span class="speaker">CIEL:</span> — Então venha.</p></div>
+    <div class="battle"><h4>Batalha cinematográfica / A estação sob ataque</h4><p>Ciel atravessa as defesas externas. Steel tenta conduzir a evacuação dos arquivos; Ophanim mantém os corredores dimensionais estáveis. Moon intercepta uma investida que buscava separar Kid do grupo. B!Frost! confronta Ciel de frente e recebe uma resposta imediata. Longsmoi usa as passagens laterais para tirar os demais da linha de impacto.</p><p>Mr G. Frost identifica que Ciel está pressionando as estruturas, não apenas os combatentes. O grupo muda a prioridade: proteger a estação e impedir que os arquivos sejam destruídos.</p></div>
+    <div class="dialogue"><p><span class="speaker">CIEL:</span> — Vocês continuam escolhendo salvar objetos em vez de me enfrentar.</p><p><span class="speaker">MOON!FROST!:</span> — Esses registros representam histórias reais para quem as viveu.</p><p><span class="speaker">CIEL:</span> — Eu não me importo com os registros.</p><p><span class="speaker">KID!FROST!:</span> — Nós nos importamos. Essa é a diferença.</p></div>
+   </div>
+   <div class="scene"><div class="scene-title"><span class="scene-index">CENA 06</span><h3>Uma decisão de sete</h3></div>
+    <p class="stage">A equipe consegue afastar Ciel da estação, mas não o derrota. Depois da retirada dele, os sete se reúnem no centro do arquivo.</p>
+    <div class="dialogue"><p><span class="speaker">STEEL!FROST!:</span> — Não podemos continuar reagindo a cada movimento dele. Precisamos escolher onde e como vamos enfrentá-lo.</p><p><span class="speaker">B!FROST!:</span> — Dessa vez, eu quero uma luta de verdade.</p><p><span class="speaker">MOON!FROST!:</span> — E vamos ter. Mas não vamos abandonar nossa missão para satisfazer a obsessão dele.</p><p><span class="speaker">OPHANIM!FROST!:</span> — As rotas entre as linhas temporais estão estáveis novamente. Podemos escolher o terreno do próximo confronto.</p><p><span class="speaker">LONGSMOI:</span> — E eu não quero mais ser tratado como um espaço vazio. Quero participar da decisão.</p><p><span class="speaker">MR G. FROST:</span> — Então todos precisam falar. Não apenas o fundador.</p><p><span class="speaker">KID!FROST!:</span> — Certo. Não vou decidir sozinho. A próxima batalha será nossa decisão, não uma resposta automática a Ciel.</p></div>
+   </div>
+  </div>
+ </details>
+
+ <details class="episode">
+  <summary><span class="ep-num">06</span><span><span class="ep-title">O Chamado dos Esquecidos</span><br><span class="ep-meta">Confronto final da saga · Sete vontades · Encerramento</span></span><span class="chevron">⌄</span></summary>
+  <div class="episode-body">
+   <p class="episode-intro">A Stellar Retribution escolhe o local do confronto final: uma região neutra, longe dos arquivos das duas linhas temporais. Ciel chega disposto a vencer sem se conter. A equipe não tenta provar que é superior a True!Frost!: luta para defender a própria identidade e a escolha de continuar junta.</p>
+   <div class="scene"><div class="scene-title"><span class="scene-index">CENA 01</span><h3>O campo escolhido</h3></div>
+    <p class="stage">Uma planície cósmica sob uma nebulosa azul-violeta. Não existem registros históricos ali, nem portais que possam ser danificados. Steel termina de verificar o terreno. Ophanim confirma que a região suporta uma batalha intensa.</p>
+    <div class="dialogue"><p><span class="speaker">STEEL!FROST!:</span> — Este campo foi escolhido por nós. Nenhum arquivo será usado como escudo ou moeda de troca.</p><p><span class="speaker">OPHANIM!FROST!:</span> — A estabilidade dimensional está dentro dos limites previstos.</p><p><span class="speaker">KID!FROST!:</span> — Quero ouvir todos antes de começarmos. Não é minha batalha sozinho.</p><p><span class="speaker">MOON!FROST!:</span> — Quero enfrentar Ciel sem ser definida pela relação dele com outra pessoa.</p><p><span class="speaker">B!FROST!:</span> — Quero provar que não sou só um problema para a equipe.</p><p><span class="speaker">LONGSMOI:</span> — Quero deixar de esperar que alguém me dê um lugar.</p><p><span class="speaker">MR G. FROST:</span> — Quero lutar como integrante, não apenas como alguém que conhece o passado.</p><p><span class="speaker">STEEL!FROST!:</span> — Quero que minhas decisões sejam minhas, mesmo quando discordarem das de Kid.</p><p><span class="speaker">OPHANIM!FROST!:</span> — Quero descobrir o que não pode ser previsto por análise.</p><p><span class="speaker">KID!FROST!:</span> — E eu quero provar que consigo liderar sem tirar a voz de vocês.</p></div>
+   </div>
+   <div class="scene"><div class="scene-title"><span class="scene-index">CENA 02</span><h3>Ciel aceita o desafio</h3></div>
+    <p class="stage">Ciel aparece no horizonte. Sua energia vermelha ilumina as bordas das nuvens cósmicas.</p>
+    <div class="dialogue"><p><span class="speaker">CIEL:</span> — Vocês escolheram um cenário sem distrações. Finalmente.</p><p><span class="speaker">KID!FROST!:</span> — Aqui ninguém precisa proteger os arquivos. Podemos lutar sem abandonar o que somos.</p><p><span class="speaker">CIEL:</span> — Ainda falam como se isso fosse mudar o resultado.</p><p><span class="speaker">MOON!FROST!:</span> — Não precisamos saber o resultado para escolher lutar.</p><p><span class="speaker">CIEL:</span> — Então venham.</p></div>
+   </div>
+   <div class="scene"><div class="scene-title"><span class="scene-index">CENA 03</span><h3>Primeira fase — sete contra um</h3></div>
+    <div class="battle"><h4>Batalha final / Fase I: ruptura da formação</h4><p>Ciel ataca antes que a equipe termine de se posicionar. Steel ergue uma defesa, mas Ciel a rompe com uma sequência concentrada. B!Frost! entra na linha de frente e troca golpes com ele, sem conseguir mantê-lo parado. Moon observa a alternância dos ataques e evita que Longsmoi seja surpreendido. Mr G. Frost conduz a movimentação defensiva enquanto Ophanim impede que a energia do confronto distorça o campo.</p><p>Kid tenta coordenar os ataques, mas Ciel muda o ritmo e separa os integrantes. A equipe percebe que repetir a formação anterior não será suficiente.</p></div>
+    <div class="dialogue"><p><span class="speaker">CIEL:</span> — Vocês treinam juntos, mas ainda pensam como sete indivíduos separados!</p><p><span class="speaker">KID!FROST!:</span> — Então vamos mudar!</p><p><span class="speaker">STEEL!FROST!:</span> — Kid, pare de tentar controlar cada movimento. Confie no que combinamos!</p><p><span class="speaker">KID!FROST!:</span> — Certo! Cada um assume sua parte!</p></div>
+   </div>
+   <div class="scene"><div class="scene-title"><span class="scene-index">CENA 04</span><h3>Segunda fase — as sete contribuições</h3></div>
+    <div class="battle"><h4>Batalha final / Fase II: a equipe encontra seu ritmo</h4><p><strong>Steel!Frost!:</strong> organiza o terreno e cria janelas seguras para os companheiros, mas deixa de tentar prever cada ação de Kid.</p><p><strong>Moon!Frost!:</strong> lê as mudanças de ritmo de Ciel e escolhe o momento de interromper uma sequência. Seu alerta permite que a equipe evite um ataque em cadeia.</p><p><strong>B!Frost!:</strong> aceita lutar em coordenação, usando sua força para pressionar Ciel sem abandonar a posição combinada.</p><p><strong>Longsmoi:</strong> improvisa uma rota que não existia no plano inicial e abre uma oportunidade inesperada.</p><p><strong>Mr G. Frost:</strong> reconhece os sinais de desgaste e reorganiza a equipe, usando experiência sem tentar comandar tudo sozinho.</p><p><strong>Ophanim!Frost!:</strong> calcula a instabilidade do campo e cria uma janela curta para o ataque conjunto.</p><p><strong>Kid!Frost!:</strong> reúne os sinais dos companheiros e escolhe o momento de avançar, confiando que cada um cumprirá sua decisão.</p></div>
+    <div class="dialogue"><p><span class="speaker">MOON!FROST!:</span> — Agora, Kid! A abertura é sua!</p><p><span class="speaker">KID!FROST!:</span> — Não! É nossa!</p><p><span class="speaker">B!FROST!:</span> — Então não desperdice!</p><p><span class="speaker">LONGSMOI:</span> — A rota está livre!</p><p><span class="speaker">STEEL!FROST!:</span> — Formação sincronizada!</p></div>
+   </div>
+   <div class="scene"><div class="scene-title"><span class="scene-index">CENA 05</span><h3>Terceira fase — Ciel não recua</h3></div>
+    <div class="battle"><h4>Batalha final / Fase III: o limite do confronto</h4><p>A equipe executa o ataque combinado. Ciel recebe o impacto, recua e volta a avançar. Ele não concede a vitória nem diminui a própria força. Sua energia cresce e a batalha atravessa várias plataformas cósmicas. B!Frost! é afastado, Steel perde parte da defesa, e Ophanim precisa recalcular a estabilidade do campo.</p><p>Moon percebe que Ciel está tentando forçar Kid a abandonar a coordenação e agir sozinho. Kid quase cai na provocação, mas escuta a equipe. Longsmoi abre uma rota lateral; Mr G. Frost protege o retorno; Steel reconstrói uma defesa mínima. Os sete retomam a formação.</p></div>
+    <div class="dialogue"><p><span class="speaker">CIEL:</span> — Você quer liderar todos eles? Então prove que consegue carregar o peso de cada falha!</p><p><span class="speaker">KID!FROST!:</span> — Eu não carrego as escolhas deles como se fossem minhas! Eu confio neles!</p><p><span class="speaker">CIEL:</span> — Confiança não vence uma batalha!</p><p><span class="speaker">MOON!FROST!:</span> — Mas impede que você nos faça lutar uns contra os outros!</p><p><span class="speaker">B!FROST!:</span> — E eu ainda estou aqui!</p><p><span class="speaker">STEEL!FROST!:</span> — Todos juntos. Agora!</p></div>
+   </div>
+   <div class="scene"><div class="scene-title"><span class="scene-index">CENA 06</span><h3>O golpe da Stellar Retribution</h3></div>
+    <p class="stage">Ophanim identifica uma janela curta de estabilidade. Kid não ordena o ataque; pergunta se todos estão prontos. Cada integrante confirma sua decisão.</p>
+    <div class="dialogue"><p><span class="speaker">KID!FROST!:</span> — Não vou decidir por vocês. Estão prontos?</p><p><span class="speaker">STEEL!FROST!:</span> — Pronto.</p><p><span class="speaker">B!FROST!:</span> — Finalmente.</p><p><span class="speaker">LONGSMOI:</span> — Dessa vez, eu escolho meu lugar.</p><p><span class="speaker">MR G. FROST:</span> — Vamos concluir juntos.</p><p><span class="speaker">OPHANIM!FROST!:</span> — Janela confirmada.</p><p><span class="speaker">MOON!FROST!:</span> — Estamos com você, Kid. Mas também estamos aqui por nós.</p><p><span class="speaker">KID!FROST!:</span> — STELLAR RETRIBUTION!</p></div>
+    <div class="battle"><h4>Sequência de encerramento</h4><p>Steel estabiliza o campo. Moon sinaliza a mudança de ritmo. Longsmoi abre a rota. Mr G. Frost mantém a equipe sincronizada. Ophanim sustenta a janela dimensional. B!Frost! concentra a ofensiva para impedir que Ciel atravesse a formação. Kid conduz o movimento final, que reúne os sete ataques em uma única investida coordenada.</p><p>A explosão ilumina a nebulosa. Quando a luz diminui, Ciel permanece consciente, mas o avanço foi interrompido. A equipe conseguiu enfrentá-lo sem se dispersar e sem transformar a batalha em uma disputa pelo legado de outra pessoa.</p></div>
+   </div>
+   <div class="scene"><div class="scene-title"><span class="scene-index">CENA 07</span><h3>O resultado e a promessa</h3></div>
+    <p class="stage">Ciel observa os sete. Sua expressão mistura irritação, surpresa e satisfação competitiva. A equipe também está exausta. Não há uma declaração de que Ciel deixou de ser perigoso ou de que sua obsessão foi resolvida.</p>
+    <div class="dialogue"><p><span class="speaker">CIEL:</span> — Vocês conseguiram me obrigar a levar essa equipe a sério.</p><p><span class="speaker">B!FROST!:</span> — Que honra.</p><p><span class="speaker">CIEL:</span> — Não confundam isso com o fim. Eu ainda quero provar que posso vencer True!Frost!.</p><p><span class="speaker">KID!FROST!:</span> — Esse objetivo é seu. Não define quem somos.</p><p><span class="speaker">CIEL:</span> — Então continuem crescendo. Não quero encontrar os mesmos adversários na próxima vez.</p><p><span class="speaker">MOON!FROST!:</span> — Da próxima vez, também seremos nós que escolheremos se vamos lutar.</p><p><span class="speaker">CIEL:</span> — Hah. Espero que escolham.</p></div>
+    <p class="stage">Ciel parte. A equipe não comemora como se tivesse apagado o conflito. Comemora por ter atravessado a jornada sem perder sua identidade.</p>
+   </div>
+   <div class="scene"><div class="scene-title"><span class="scene-index">CENA 08</span><h3>O arquivo que continua aberto</h3></div>
+    <p class="stage">De volta à estação, os sete observam os mapas de Z DELTA e X DELTA. Os registros permanecem intactos. Novas rotas aparecem no horizonte.</p>
+    <div class="dialogue"><p><span class="speaker">LONGSMOI:</span> — Então... acabou?</p><p><span class="speaker">STEEL!FROST!:</span> — Esta missão terminou. Isso não significa que todas as histórias terminaram.</p><p><span class="speaker">MR G. FROST:</span> — A Z DELTA ainda possui ramificações que não exploramos.</p><p><span class="speaker">OPHANIM!FROST!:</span> — E a X DELTA contém registros que ainda não foram catalogados.</p><p><span class="speaker">B!FROST!:</span> — Espero que a próxima aventura tenha menos arquivos e mais ação.</p><p><span class="speaker">MOON!FROST!:</span> — Você reclamaria mesmo se fosse o contrário.</p><p><span class="speaker">KID!FROST!:</span> — Não precisamos decidir tudo agora. Pela primeira vez, temos uma equipe para escolher o próximo caminho juntos.</p></div>
+    <div class="quote">“Não somos o que esqueceram de escrever. Somos aquilo que decidimos escrever a partir de agora.”</div>
+    <p class="stage">A câmera se afasta da estação. Sete pontos luminosos permanecem acesos diante de uma nebulosa imensa. A marca da Stellar Retribution aparece no centro da tela.</p>
+    <h3 style="text-align:center;color:var(--gold);letter-spacing:.12em">FIM — STELLAR RETRIBUTION</h3>
+   </div>
+  </div>
+ </details>
+</section>
+
+<section id="canon">
+ <div class="section-kicker">05 / Registro de continuidade</div>
+ <h2>O que esta edição estabelece</h2>
+ <div class="panel">
+  <ul>
+   <li>A Stellar Retribution possui sete integrantes: Kid!Frost!, Steel!Frost!, B!Frost!, Longsmoi, Mr G. Frost, Ophanim!Frost! e Moon!Frost!.</li>
+   <li>Kid!Frost! é o fundador e protagonista central, mas cada integrante possui escolhas e contribuições próprias.</li>
+   <li>A equipe visita Z DELTA e X DELTA como linhas temporais distintas, sem apagar suas ramificações.</li>
+   <li>Os registros de Mr G. Frost na Z DELTA incluem a derrota no torneio, a vitória após o reset e a versão sacerdote em Z DELTA 3.</li>
+   <li>Os registros da X DELTA explorados incluem X DELTA 1, 2, 3, 4 e 10.</li>
+   <li>True!Frost! não aparece nem participa da aventura. Sua história é conhecida apenas por registros da X DELTA.</li>
+   <li>Ciel é Hydra!Frost! e antagonista principal. Ele quer provar que pode vencer True!Frost!, mas não se contém contra os integrantes da Stellar Retribution.</li>
+   <li>A equipe decide enfrentar Ciel por vontade própria. A fundação da equipe não foi uma resposta à existência dele.</li>
+   <li>O final encerra o arco inicial, mas mantém abertas as possibilidades de novas expedições.</li>
+  </ul>
+  <p class="note">Nota de continuidade: este roteiro expande a premissa aprovada nesta conversa. Onde os registros não especificam detalhes de uma cena, os diálogos e situações foram criados como dramatização, sem alterar os resultados temporais fornecidos.</p>
+ </div>
+</section>
+</main>
+<footer>
+ <p><strong>STELLAR Kid!Frost! NEBULOUS</strong></p>
+ <p>O Chamado dos Esquecidos · Arquivo de roteiro · Duas temporadas / Seis episódios</p>
+ <p>“Toda estrela merece um céu onde possa ser vista.”</p>
+</footer>
+<script>
+const progress=document.getElementById('progress');
+window.addEventListener('scroll',()=>{
+ const max=document.documentElement.scrollHeight-window.innerHeight;
+ progress.style.width=(max>0?(window.scrollY/max)*100:0)+'%';
+});
+function setSeason(id,open){
+ document.querySelectorAll('#'+id+' details.episode').forEach(d=>d.open=open);
+}
+const search=document.createElement('input');
+search.type='search';search.className='searchbox';search.placeholder='Buscar cena, personagem ou linha temporal...';
+search.setAttribute('aria-label','Buscar no roteiro');
+const section=document.querySelector('#estrutura');
+const controls=document.createElement('div');controls.className='controls';controls.appendChild(search);
+section.appendChild(controls);
+search.addEventListener('input',()=>{
+ const q=search.value.trim().toLocaleLowerCase('pt-BR');
+ document.querySelectorAll('.episode').forEach(ep=>{
+   const match=!q||ep.innerText.toLocaleLowerCase('pt-BR').includes(q);
+   ep.classList.toggle('hidden',!match);
+   if(q&&match)ep.open=true;
+ });
+});
+document.querySelectorAll('.episode summary').forEach(s=>{
+ s.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();s.parentElement.open=!s.parentElement.open;}});
+});
+</script>
+</body>
+</html>
